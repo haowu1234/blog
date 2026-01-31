@@ -1,0 +1,28 @@
+baseURL = 'https://example.org/'
+languageCode = 'zh-cn'
+title = '我们的相册'
+
+# 导入 Gallery 主题模块
+[module]
+  [[module.imports]]
+    path = "github.com/nicokaiser/hugo-theme-gallery/v4"
+
+# 主题参数配置
+[params]
+  # 默认主题色 (dark/light)
+  defaultTheme = "dark"
+  # 页面描述
+  description = "记录我们的美好时光 💕"
+  
+  # 🎯 恋爱计时器 - 在这里设置你们在一起的日期
+  # 格式: "YYYY-MM-DD" 
+  loveStartDate = "2026-01-01"  # 我们在一起的日子 💕
+  
+  # 🖼️ 背景图片设置
+  backgroundImage = "/images/backend.png"
+
+# 社交图标 (可选，按需配置)
+[params.socialIcons]
+  # github = "https://github.com/yourname"
+  # instagram = "https://www.instagram.com/yourname"
+  # email = "mailto:your@email.com"
