@@ -2,22 +2,20 @@
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>欢迎来到我的图库 on 我们的相册</title>
-    <link>http://localhost:59060/</link>
+    <link>http://localhost:1313/</link>
     <description>Recent content in 欢迎来到我的图库 on 我们的相册</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-cn</language>
-    <lastBuildDate>Fri, 31 Jan 2025 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:59060/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 31 Jan 2025 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>示例相册</title>
-      <link>http://localhost:59060/sample-album/</link>
+      <title>情侣照</title>
+      <link>http://localhost:1313/sample-album/</link>
       <pubDate>Fri, 31 Jan 2025 00:00:00 +0000</pubDate>
-      <guid>http://localhost:59060/sample-album/</guid>
-        <media:content url="http://localhost:59060/sample-album/sample-photo_hu_408df6496f80c4fa.jpg" type="image/jpeg"/>
+      <guid>http://localhost:1313/sample-album/</guid>
+        <media:content url="http://localhost:1313/sample-album/sample-photo_hu_408df6496f80c4fa.jpg" type="image/jpeg"/>
         <description>
-          &lt;img src=&quot;http://localhost:59060/sample-album/sample-photo_hu_408df6496f80c4fa.jpg&quot; /&gt;
-          &lt;p&gt;这是一个示例相册，展示如何使用 Hugo Gallery 主题。
-
-**提示**：将你的照片放在这个文件夹中即可自动生成图库。
+          &lt;img src=&quot;http://localhost:1313/sample-album/sample-photo_hu_408df6496f80c4fa.jpg&quot; /&gt;
+          &lt;p&gt;我们的情侣照相册 💕
 &lt;/p&gt;
         </description></item>
   </channel>

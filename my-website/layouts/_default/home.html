@@ -37,7 +37,11 @@
       {{ if $images }}
         <article class="album-card">
           <a href="{{ .RelPermalink }}">
+            {{/* 优先使用配置的封面图片，否则使用第一张图片 */}}
             {{ $cover := index $images 0 }}
+            {{ with .Params.cover }}
+              {{ $cover = $.Resources.GetMatch . }}
+            {{ end }}
             {{ with $cover }}
               {{ $thumbnail := .Fill "400x300" }}
               <img src="{{ $thumbnail.RelPermalink }}" alt="{{ $.Title }}" class="album-cover" loading="lazy">
