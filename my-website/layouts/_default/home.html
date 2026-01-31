@@ -39,8 +39,11 @@
           <a href="{{ .RelPermalink }}">
             {{/* 优先使用配置的封面图片，否则使用第一张图片 */}}
             {{ $cover := index $images 0 }}
-            {{ with .Params.cover }}
-              {{ $cover = $.Resources.GetMatch . }}
+            {{ if .Params.cover }}
+              {{ $coverImg := .Resources.GetMatch .Params.cover }}
+              {{ if $coverImg }}
+                {{ $cover = $coverImg }}
+              {{ end }}
             {{ end }}
             {{ with $cover }}
               {{ $thumbnail := .Fill "400x300" }}
