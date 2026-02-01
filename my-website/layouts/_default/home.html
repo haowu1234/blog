@@ -30,13 +30,27 @@
   {{/* 恋爱计时器 */}}
   {{ partial "love-timer.html" . }}
 
+  {{/* 相册区域标题 */}}
+  <div class="section-header">
+    <span class="section-icon">📷</span>
+    <h2 class="section-title">我们的相册</h2>
+    <span class="section-icon">📷</span>
+  </div>
+
   {{/* 相册列表 */}}
   <div class="albums-section">
     {{ range .Site.RegularPages }}
       {{ $images := .Resources.ByType "image" }}
       {{ if $images }}
+        {{ $imageCount := len $images }}
         <article class="album-card">
           <a href="{{ .RelPermalink }}">
+            {{/* 照片数量标签 */}}
+            <div class="photo-count">
+              <span class="count-icon">🖼️</span>
+              <span class="count-num">{{ $imageCount }}</span>
+            </div>
+            
             {{/* 优先使用配置的封面图片，否则使用第一张图片 */}}
             {{ $cover := index $images 0 }}
             {{ if .Params.cover }}
@@ -45,14 +59,50 @@
                 {{ $cover = $coverImg }}
               {{ end }}
             {{ end }}
-            {{ with $cover }}
-              {{ $thumbnail := .Fill "400x300" }}
-              <img src="{{ $thumbnail.RelPermalink }}" alt="{{ $.Title }}" class="album-cover" loading="lazy">
-            {{ end }}
+            
+            <div class="album-cover-wrapper">
+              {{ with $cover }}
+                {{ $thumbnail := .Fill "400x300" }}
+                <img src="{{ $thumbnail.RelPermalink }}" alt="{{ $.Title }}" class="album-cover" loading="lazy">
+              {{ end }}
+              <div class="album-overlay">
+                <span class="view-text">查看相册 →</span>
+              </div>
+            </div>
+            
             <div class="album-info">
-              <h2 class="album-title">{{ .Title }}</h2>
+              <h2 class="album-title">
+                <span class="title-icon">📍</span>
+                {{ .Title }}
+              </h2>
+              {{ with .Description }}
+                <p class="album-desc">{{ . | markdownify }}</p>
+              {{ end }}
+              <div class="album-meta">
+                <span class="meta-item">
+                  <span class="meta-icon">📅</span>
+                  {{ .Date.Format "2006年01月" }}
+                </span>
+              </div>
             </div>
           </a>
+        </article>
+      {{ end }}
+    {{ end }}
+    
+    {{/* 空相册占位卡片 - 用于还没有照片的相册 */}}
+    {{ range .Site.RegularPages }}
+      {{ $images := .Resources.ByType "image" }}
+      {{ if not $images }}
+        <article class="album-card album-empty">
+          <div class="empty-content">
+            <div class="empty-icon">📷</div>
+            <h2 class="album-title">
+              <span class="title-icon">📍</span>
+              {{ .Title }}
+            </h2>
+            <p class="empty-text">即将添加照片...</p>
+          </div>
         </article>
       {{ end }}
     {{ end }}
@@ -88,7 +138,6 @@
   left: 0;
   width: 100%;
   height: 100%;
-  /* 半透明遮罩，让文字更清晰 */
   background: rgba(0, 0, 0, 0.4);
 }
 
@@ -230,6 +279,40 @@
   50% { opacity: 1; width: 200px; }
 }
 
+/* 区域标题 */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2rem 0 1.5rem;
+}
+
+.section-icon {
+  font-size: 1.5rem;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.section-icon:last-child {
+  animation-delay: 0.3s;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #a8edea 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+  text-shadow: none;
+}
+
 /* 响应式设计 */
 @media (max-width: 768px) {
   .home-title {
@@ -246,24 +329,33 @@
   }
 }
 
+/* 相册区域 */
 .albums-section {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 2rem;
-  margin-top: 2rem;
+  margin-top: 1rem;
   padding: 1rem;
 }
 
-/* 相册卡片外层容器 - 用于渐变边框效果 */
+/* 相册卡片 */
 .album-card {
   position: relative;
-  border-radius: 16px;
+  border-radius: 20px;
   overflow: hidden;
-  background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 25%, #a8edea 50%, #fed6e3 75%, #ff9a9e 100%);
+  background: linear-gradient(135deg, 
+    rgba(255, 154, 158, 0.8) 0%, 
+    rgba(254, 207, 239, 0.8) 25%, 
+    rgba(168, 237, 234, 0.8) 50%, 
+    rgba(254, 214, 227, 0.8) 75%, 
+    rgba(255, 154, 158, 0.8) 100%);
   background-size: 300% 300%;
   padding: 3px;
-  transition: all 0.4s ease;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   animation: gradientBorder 6s ease infinite;
+  box-shadow: 
+    0 10px 30px rgba(255, 154, 158, 0.2),
+    0 5px 15px rgba(0, 0, 0, 0.1);
 }
 
 @keyframes gradientBorder {
@@ -272,84 +364,127 @@
   100% { background-position: 0% 50%; }
 }
 
-.album-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  border-radius: 16px;
-  background: linear-gradient(135deg, rgba(255, 154, 158, 0.3), rgba(168, 237, 234, 0.3));
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  z-index: 1;
-  pointer-events: none;
-}
-
 .album-card:hover {
-  transform: translateY(-8px) scale(1.02);
+  transform: translateY(-12px) scale(1.02);
   box-shadow: 
-    0 20px 40px rgba(255, 154, 158, 0.3),
-    0 0 30px rgba(168, 237, 234, 0.2),
-    0 0 60px rgba(255, 154, 158, 0.1);
+    0 25px 50px rgba(255, 154, 158, 0.35),
+    0 15px 30px rgba(168, 237, 234, 0.25),
+    0 0 40px rgba(255, 154, 158, 0.15);
 }
 
-.album-card:hover::before {
-  opacity: 1;
+/* 照片数量标签 */
+.photo-count {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 6px 12px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  z-index: 10;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.album-card:hover .photo-count {
+  background: linear-gradient(135deg, #ff9a9e, #a8edea);
+  transform: scale(1.1);
+}
+
+.album-card:hover .photo-count .count-num {
+  color: #fff;
+}
+
+.count-icon {
+  font-size: 0.9rem;
+}
+
+.count-num {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #333;
+  transition: color 0.3s ease;
 }
 
 /* 卡片内部容器 */
-.album-card a {
+.album-card > a {
   display: block;
   text-decoration: none;
   color: inherit;
-  background: rgba(20, 20, 30, 0.95);
-  border-radius: 14px;
+  background: rgba(25, 25, 35, 0.98);
+  border-radius: 18px;
   overflow: hidden;
   position: relative;
+}
+
+/* 相册封面包装器 */
+.album-cover-wrapper {
+  position: relative;
+  overflow: hidden;
 }
 
 /* 相册封面图片 */
 .album-cover {
   width: 100%;
-  height: 220px;
+  height: 240px;
   object-fit: cover;
-  transition: transform 0.5s ease, filter 0.3s ease;
+  transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1), filter 0.4s ease;
 }
 
 .album-card:hover .album-cover {
-  transform: scale(1.08);
-  filter: brightness(1.1);
+  transform: scale(1.12);
+  filter: brightness(0.85);
 }
 
-/* 图片光泽效果 */
-.album-card a::after {
-  content: '';
+/* 悬停遮罩层 */
+.album-overlay {
   position: absolute;
   top: 0;
-  left: -100%;
-  width: 50%;
-  height: 100%;
+  left: 0;
+  right: 0;
+  bottom: 0;
   background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.2),
-    transparent
+    135deg,
+    rgba(255, 154, 158, 0.7) 0%,
+    rgba(168, 237, 234, 0.7) 100%
   );
-  transition: left 0.6s ease;
-  z-index: 2;
-  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
 }
 
-.album-card:hover a::after {
-  left: 100%;
+.album-card:hover .album-overlay {
+  opacity: 1;
+}
+
+.view-text {
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 12px 24px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 30px;
+  backdrop-filter: blur(5px);
+  transform: translateY(20px);
+  transition: transform 0.4s ease;
+  letter-spacing: 0.05em;
+}
+
+.album-card:hover .view-text {
+  transform: translateY(0);
 }
 
 /* 相册信息区域 */
 .album-info {
-  padding: 1.2rem;
-  background: linear-gradient(180deg, rgba(20, 20, 30, 0.8) 0%, rgba(20, 20, 30, 0.95) 100%);
+  padding: 1.2rem 1.5rem 1.5rem;
+  background: linear-gradient(180deg, 
+    rgba(25, 25, 35, 0.95) 0%, 
+    rgba(30, 30, 45, 0.98) 100%);
   position: relative;
 }
 
@@ -359,16 +494,37 @@
   top: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 60%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 154, 158, 0.5), rgba(168, 237, 234, 0.5), transparent);
+  width: 80%;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 154, 158, 0.6), 
+    rgba(168, 237, 234, 0.6), 
+    transparent);
+  border-radius: 2px;
 }
 
 .album-title {
-  font-size: 1.3rem;
-  margin: 0 0 0.5rem 0;
-  font-weight: 600;
-  background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+  font-size: 1.35rem;
+  margin: 0 0 0.6rem 0;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.title-icon {
+  font-size: 1.1rem;
+  animation: pin 2s ease-in-out infinite;
+}
+
+@keyframes pin {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+.album-title {
+  background: linear-gradient(135deg, #fff 0%, #f5f5f5 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -376,24 +532,132 @@
 }
 
 .album-card:hover .album-title {
-  background: linear-gradient(135deg, #ff9a9e 0%, #a8edea 100%);
+  background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #a8edea 100%);
   -webkit-background-clip: text;
   background-clip: text;
+}
+
+/* 相册描述 */
+.album-desc {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0 0 0.8rem 0;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 相册元信息 */
+.album-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 4px 10px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.album-card:hover .meta-item {
+  background: rgba(255, 154, 158, 0.2);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.meta-icon {
+  font-size: 0.8rem;
+}
+
+/* 空相册卡片样式 */
+.album-empty {
+  opacity: 0.7;
+}
+
+.album-empty .empty-content {
+  background: rgba(25, 25, 35, 0.98);
+  border-radius: 18px;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.1); opacity: 0.7; }
+}
+
+.album-empty .album-title {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  justify-content: center;
+}
+
+.empty-text {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0;
 }
 
 /* 响应式优化 */
 @media (max-width: 768px) {
   .albums-section {
+    grid-template-columns: 1fr;
     gap: 1.5rem;
     padding: 0.5rem;
   }
   
   .album-cover {
-    height: 180px;
+    height: 200px;
   }
   
   .album-title {
-    font-size: 1.1rem;
+    font-size: 1.2rem;
+  }
+  
+  .section-header {
+    gap: 0.5rem;
+  }
+  
+  .section-title {
+    font-size: 1.2rem;
+  }
+  
+  .photo-count {
+    top: 10px;
+    right: 10px;
+    padding: 5px 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .album-cover {
+    height: 180px;
+  }
+  
+  .album-info {
+    padding: 1rem 1.2rem 1.2rem;
   }
 }
 </style>

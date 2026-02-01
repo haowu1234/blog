@@ -1,10 +1,10 @@
 <!doctype html>
 <html class="dark" lang="zh-cn">
-  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=60071&amp;path=livereload" data-no-instant defer></script>
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=57089&amp;path=livereload" data-no-instant defer></script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>在南京 - 我们的相册</title>
-  <link rel="canonical" href="http://localhost:60071/sample-album/" />
+  <link rel="canonical" href="http://localhost:57089/sample-album/" />
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
   <link rel="icon" type="image/png" href="/images/favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
@@ -13,23 +13,23 @@
   
     <meta name="robots" content="index, follow" />
   
-  <meta property="og:url" content="http://localhost:60071/sample-album/" />
+  <meta property="og:url" content="http://localhost:57089/sample-album/" />
   <meta property="og:site_name" content="我们的相册" />
   <meta property="og:title" content="在南京" />
   <meta property="og:description" content="我们在南京的照片 💕" />
   <meta property="og:locale" content="zh_cn" />
   <meta property="og:type" content="article" />
-    <meta property="article:published_time" content="2025-01-31T00:00:00+00:00" />
-    <meta property="article:modified_time" content="2025-01-31T00:00:00+00:00" />
+    <meta property="article:published_time" content="2026-01-01T00:00:00+00:00" />
+    <meta property="article:modified_time" content="2026-01-01T00:00:00+00:00" />
 
   
 
   
 
 
-  <meta property="og:image" content="http://localhost:60071/sample-album/sample-photo_hu_d317862ad2277805.jpg" />
+  <meta property="og:image" content="http://localhost:57089/sample-album/sample-photo_hu_d317862ad2277805.jpg" />
   
-  <link rel="stylesheet" href="/css/main.min.929a37b4f846bf86c1bf9935695bb75dbed775e4c8f11304661afa14f26407c0.css" />
+  <link rel="stylesheet" href="/css/main.min.a40016223b52587ae5cb1ca21feae8abf13f28d0cb76642ae4b20bc7787612f0.css" />
   
   
   <script src="/js/main.0de0d73fb334e8aef574046cb537325b517c7abcd818150338b9a53e8d3b8dc2.js" defer></script></head>
@@ -51,16 +51,39 @@
     <main>
       
   
-  <hgroup>
-    <h1>在南京</h1>
+  <hgroup class="album-header">
+    <div class="album-header-decoration">
+      <span class="deco-icon">📸</span>
+    </div>
+    <h1 class="album-title">
+      <span class="title-icon">📍</span>
+      在南京
+    </h1>
     
-      <p>我们在南京的照片 💕</p>
+      <p class="album-description">我们在南京的照片 💕</p>
     
+    
+    
+    
+    <div class="album-meta">
+      <span class="photo-count">
+        <span class="meta-icon">🖼️</span>
+        共 2 张照片
+      </span>
+      
+      <span class="album-date-info">
+        <span class="meta-icon">📅</span>
+        2026年01月
+      </span>
+      
+    </div>
+    
+    <div class="album-header-line"></div>
   </hgroup>
 
 
-  <section class="gallery">
-  <div id="gallery" style="visibility: hidden; height: 1px; overflow: hidden">
+  <section class="gallery gallery-enhanced">
+  <div id="gallery" class="gallery-grid" style="visibility: hidden; height: 1px; overflow: hidden">
     
     
       
@@ -89,9 +112,22 @@
       
       
       
-      <a class="gallery-item" href="/sample-album/sample-photo.jpg" data-pswp-src="/sample-album/sample-photo_hu_d317862ad2277805.jpg" data-pswp-width="1600" data-pswp-height="1600" data-pswp-target="sample-photo.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 600 / 600">
-        <figure style="background-color: #e4e6e5; aspect-ratio: 600 / 600">
-          <img class="lazyload" width="600" height="600" data-src="/sample-album/sample-photo_hu_6a80cd2f8ca5ca36.jpg" alt="" />
+      <a class="gallery-item gallery-item-enhanced" 
+         href="/sample-album/sample-photo.jpg" 
+         data-pswp-src="/sample-album/sample-photo_hu_d317862ad2277805.jpg" 
+         data-pswp-width="1600" 
+         data-pswp-height="1600" 
+         data-pswp-target="sample-photo.jpg" 
+         title="" 
+         itemscope 
+         itemtype="https://schema.org/ImageObject" 
+         style="aspect-ratio: 600 / 600; --item-index: 0">
+        <figure class="gallery-figure" style="background-color: #e4e6e5; aspect-ratio: 600 / 600">
+          <img class="lazyload gallery-image" width="600" height="600" data-src="/sample-album/sample-photo_hu_6a80cd2f8ca5ca36.jpg" alt="" />
+          <div class="gallery-item-overlay">
+            <span class="view-icon">🔍</span>
+            
+          </div>
         </figure>
         <meta itemprop="contentUrl" content="/sample-album/sample-photo.jpg" />
         
@@ -101,9 +137,22 @@
       
       
       
-      <a class="gallery-item" href="/sample-album/two.jpg" data-pswp-src="/sample-album/two_hu_edc6bab0f882ec7d.jpg" data-pswp-width="900" data-pswp-height="1600" data-pswp-target="two.jpg" title="" itemscope itemtype="https://schema.org/ImageObject" style="aspect-ratio: 337 / 600">
-        <figure style="background-color: #f2f1ef; aspect-ratio: 337 / 600">
-          <img class="lazyload" width="337" height="600" data-src="/sample-album/two_hu_a2dfc49ae42e9f0e.jpg" alt="" />
+      <a class="gallery-item gallery-item-enhanced" 
+         href="/sample-album/two.jpg" 
+         data-pswp-src="/sample-album/two_hu_edc6bab0f882ec7d.jpg" 
+         data-pswp-width="900" 
+         data-pswp-height="1600" 
+         data-pswp-target="two.jpg" 
+         title="" 
+         itemscope 
+         itemtype="https://schema.org/ImageObject" 
+         style="aspect-ratio: 337 / 600; --item-index: 1">
+        <figure class="gallery-figure" style="background-color: #f2f1ef; aspect-ratio: 337 / 600">
+          <img class="lazyload gallery-image" width="337" height="600" data-src="/sample-album/two_hu_a2dfc49ae42e9f0e.jpg" alt="" />
+          <div class="gallery-item-overlay">
+            <span class="view-icon">🔍</span>
+            
+          </div>
         </figure>
         <meta itemprop="contentUrl" content="/sample-album/two.jpg" />
         
