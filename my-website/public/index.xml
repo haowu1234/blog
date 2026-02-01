@@ -2,27 +2,27 @@
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>欢迎来到我的图库 on 我们的相册</title>
-    <link>http://localhost:57089/</link>
+    <link>http://localhost:57808/</link>
     <description>Recent content in 欢迎来到我的图库 on 我们的相册</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-cn</language>
-    <lastBuildDate>Thu, 01 Jan 2026 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:57089/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Thu, 01 Jan 2026 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:57808/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>在南京</title>
-      <link>http://localhost:57089/sample-album/</link>
+      <link>http://localhost:57808/sample-album/</link>
       <pubDate>Thu, 01 Jan 2026 00:00:00 +0000</pubDate>
-      <guid>http://localhost:57089/sample-album/</guid>
-        <media:content url="http://localhost:57089/sample-album/sample-photo_hu_408df6496f80c4fa.jpg" type="image/jpeg"/>
+      <guid>http://localhost:57808/sample-album/</guid>
+        <media:content url="http://localhost:57808/sample-album/sample-photo_hu_408df6496f80c4fa.jpg" type="image/jpeg"/>
         <description>
-          &lt;img src=&quot;http://localhost:57089/sample-album/sample-photo_hu_408df6496f80c4fa.jpg&quot; /&gt;
+          &lt;img src=&quot;http://localhost:57808/sample-album/sample-photo_hu_408df6496f80c4fa.jpg&quot; /&gt;
           &lt;p&gt;我们在南京的照片 💕
 &lt;/p&gt;
         </description></item>
     <item>
       <title>在成都</title>
-      <link>http://localhost:57089/chengdu-album/</link>
+      <link>http://localhost:57808/chengdu-album/</link>
       <pubDate>Fri, 31 Jan 2025 00:00:00 +0000</pubDate>
-      <guid>http://localhost:57089/chengdu-album/</guid><description>我们在成都的照片 💕
+      <guid>http://localhost:57808/chengdu-album/</guid><description>我们在成都的照片 💕
 </description></item>
   </channel>
 </rss>

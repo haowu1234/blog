@@ -1,10 +1,40 @@
 {{ define "main" }}
-  {{ partial "title.html" . }}
-  {{ partial "gallery.html" . }}
-  {{ partial "related.html" . }}
-  {{ with .Content }}
-    <section class="prose">
-      {{ . }}
-    </section>
+  {{/* 获取自定义背景图 */}}
+  {{ $bgImage := "" }}
+  {{ with .Params.background_image }}
+    {{ $bgResource := $.Resources.GetMatch . }}
+    {{ if $bgResource }}
+      {{/* 使用Resize生成实际可用的图片，因为publishResources可能为false */}}
+      {{ $resized := $bgResource.Resize "1920x q80" }}
+      {{ $bgImage = $resized.RelPermalink }}
+    {{ end }}
   {{ end }}
+  
+  {{/* 如果没有自定义背景，尝试使用封面图 */}}
+  {{ if not $bgImage }}
+    {{ with .Params.cover }}
+      {{ $coverResource := $.Resources.GetMatch . }}
+      {{ if $coverResource }}
+        {{ $resized := $coverResource.Resize "1920x q80" }}
+        {{ $bgImage = $resized.RelPermalink }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+
+  <div class="album-page-wrapper">
+    {{ if $bgImage }}
+    <div class="album-bg-image" style="background-image: url('{{ $bgImage }}')"></div>
+    <div class="album-bg-overlay"></div>
+    {{ end }}
+    <div class="album-content-wrapper">
+      {{ partial "title.html" . }}
+      {{ partial "gallery.html" . }}
+      {{ partial "related.html" . }}
+      {{ with .Content }}
+        <section class="prose">
+          {{ . }}
+        </section>
+      {{ end }}
+    </div>
+  </div>
 {{ end }}

@@ -1,12 +1,6 @@
 {{ if .Title }}
-  <hgroup class="album-header">
-    <div class="album-header-decoration">
-      <span class="deco-icon">📸</span>
-    </div>
-    <h1 class="album-title">
-      <span class="title-icon">📍</span>
-      {{ .Title }}
-    </h1>
+  <div class="album-floating-header">
+    <h1 class="album-title">{{ .Title }}</h1>
     {{ with .Params.Description }}
       <p class="album-description">{{ . | markdownify }}</p>
     {{ end }}
@@ -14,18 +8,11 @@
     {{ $count := len $images }}
     {{ if gt $count 0 }}
     <div class="album-meta">
-      <span class="photo-count">
-        <span class="meta-icon">🖼️</span>
-        共 {{ $count }} 张照片
-      </span>
-      {{ with .Date }}
-      <span class="album-date-info">
-        <span class="meta-icon">📅</span>
-        {{ .Format "2006年01月" }}
-      </span>
+      <span class="photo-count">{{ $count }} 张照片</span>
+      {{ with $.Date }}
+      <span class="album-date">{{ .Format "2006.01" }}</span>
       {{ end }}
     </div>
     {{ end }}
-    <div class="album-header-line"></div>
-  </hgroup>
+  </div>
 {{ end }}
