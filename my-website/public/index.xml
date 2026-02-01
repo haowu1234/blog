@@ -8,15 +8,21 @@
     <language>zh-cn</language>
     <lastBuildDate>Fri, 31 Jan 2025 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>情侣照</title>
+      <title>在南京</title>
       <link>http://localhost:1313/sample-album/</link>
       <pubDate>Fri, 31 Jan 2025 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/sample-album/</guid>
         <media:content url="http://localhost:1313/sample-album/sample-photo_hu_408df6496f80c4fa.jpg" type="image/jpeg"/>
         <description>
           &lt;img src=&quot;http://localhost:1313/sample-album/sample-photo_hu_408df6496f80c4fa.jpg&quot; /&gt;
-          &lt;p&gt;我们的情侣照相册 💕
+          &lt;p&gt;我们在南京的照片 💕
 &lt;/p&gt;
         </description></item>
+    <item>
+      <title>在成都</title>
+      <link>http://localhost:1313/chengdu-album/</link>
+      <pubDate>Fri, 31 Jan 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/chengdu-album/</guid><description>我们在成都的照片 💕
+</description></item>
   </channel>
 </rss>

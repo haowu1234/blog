@@ -1,9 +1,9 @@
 ---
 date: 2025-01-31
-title: 情侣照
+title: 在南京
 cover: two.jpg
 description: |
-  我们的情侣照相册 💕
+  我们在南京的照片 💕
 cascade:
   build:
     publishResources: false
