@@ -51,9 +51,6 @@
             {{ end }}
             <div class="album-info">
               <h2 class="album-title">{{ .Title }}</h2>
-              {{ with .Date }}
-              <time class="album-date">{{ .Format "2006-01-02" }}</time>
-              {{ end }}
             </div>
           </a>
         </article>
@@ -382,19 +379,6 @@
   background: linear-gradient(135deg, #ff9a9e 0%, #a8edea 100%);
   -webkit-background-clip: text;
   background-clip: text;
-}
-
-.album-date {
-  font-size: 0.9rem;
-  opacity: 0.7;
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-}
-
-.album-date::before {
-  content: '📅';
-  font-size: 0.85rem;
 }
 
 /* 响应式优化 */
