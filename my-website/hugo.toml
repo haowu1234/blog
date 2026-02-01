@@ -19,7 +19,7 @@ title = '我们的相册'
   loveStartDate = "2026-01-01"  # 我们在一起的日子 💕
   
   # 🖼️ 背景图片设置
-  backgroundImage = "/images/backend.png"
+  backgroundImage = "/images/backend2.png"
 
 # 社交图标 (可选，按需配置)
 [params.socialIcons]
