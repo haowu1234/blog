@@ -22,7 +22,12 @@
       <title>在成都</title>
       <link>http://localhost:1313/chengdu-album/</link>
       <pubDate>Fri, 31 Jan 2025 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/chengdu-album/</guid><description>我们在成都的照片 💕
-</description></item>
+      <guid>http://localhost:1313/chengdu-album/</guid>
+        <media:content url="http://localhost:1313/chengdu-album/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20260317121447_61314_584_hu_a872408102df9f78.jpg" type="image/jpeg"/>
+        <description>
+          &lt;img src=&quot;http://localhost:1313/chengdu-album/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20260317121447_61314_584_hu_a872408102df9f78.jpg&quot; /&gt;
+          &lt;p&gt;我们在成都的照片 💕
+&lt;/p&gt;
+        </description></item>
   </channel>
 </rss>
