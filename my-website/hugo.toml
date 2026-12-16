@@ -1,6 +1,8 @@
 baseURL = 'https://jianglin.world/'
 languageCode = 'zh-cn'
 title = '我们的相册'
+# 忽略 HEIC 原图和大写 .JPG（Hugo 无法解码，会导致构建失败）
+ignoreFiles = ['\.(HEIC|JPG)$']
 
 # 导入 Gallery 主题模块
 [module]
