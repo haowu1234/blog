@@ -1,0 +1,7 @@
+<div class="photo-strip">
+  {{ range . }}
+    <a href="{{ .href }}" aria-label="{{ .label }}">
+      <img src="{{ .src }}" alt="" loading="lazy" width="160" height="160">
+    </a>
+  {{ end }}
+</div>

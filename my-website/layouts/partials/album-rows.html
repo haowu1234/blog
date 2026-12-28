@@ -1,0 +1,36 @@
+{{/* All views use this order, including the photo numbers on the timeline.
+     Ignore stale or duplicate choices and append new photos automatically. */}}
+{{ $visible := where (.Resources.ByType "image") "Params.hidden" "ne" true }}
+{{ $images := slice }}
+{{ range $image := $visible }}
+  {{ $title := "" }}
+  {{ $date := "" }}
+  {{ with .Exif }}
+    {{ $date = .Date }}
+    {{ with .Tags.ImageDescription }}{{ $title = . }}{{ end }}
+  {{ end }}
+  {{ if ne .Title .Name }}{{ $title = .Title }}{{ end }}
+  {{ with .Params.Date }}{{ $date = time . }}{{ end }}
+  {{ $images = $images | append (dict "Name" .Name "Title" $title "Date" $date "image" . "Params" .Params) }}
+{{ end }}
+{{ $remaining := sort $images (.Params.sort_by | default "Name") (.Params.sort_order | default "asc") }}
+{{ $rows := slice }}
+{{ range .Params.spreads }}
+  {{ $group := slice }}
+  {{ range (.feature | default .row) }}
+    {{ with where $remaining "Name" . }}
+      {{ $group = $group | append (index . 0) }}
+      {{ $remaining = where $remaining "Name" "ne" (index . 0).Name }}
+    {{ end }}
+  {{ end }}
+  {{ if $group }}
+    {{ $feature := and (isset . "feature") (or (eq (len $group) 3) (eq (len $group) 5)) }}
+    {{ $rows = $rows | append (dict "featured" $feature "photos" $group) }}
+  {{ end }}
+{{ end }}
+{{ range $i, $item := $remaining }}
+  {{ if eq (mod $i 4) 0 }}
+    {{ $rows = $rows | append (dict "photos" (first 4 (after $i $remaining))) }}
+  {{ end }}
+{{ end }}
+{{ return $rows }}

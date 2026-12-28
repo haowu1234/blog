@@ -1,0 +1,21 @@
+{{ $city := .page.Params.city | default .page.Title }}
+<a class="city-card" href="{{ .page.RelPermalink }}">
+  <div class="cover">
+    {{ with .cover }}
+      {{ $img := partial "photo-size.html" (dict "image" . "size" "fill 760x560 center webp q84") }}
+      <img width="{{ $img.Width }}" height="{{ $img.Height }}" src="{{ $img.RelPermalink }}" alt="">
+    {{ else }}
+      <span>照片整理中</span>
+    {{ end }}
+  </div>
+  <div class="city-info">
+    <h3>{{ $city }} {{ with .page.Params.romanization }}<small lang="en">{{ . }}</small>{{ end }}</h3>
+    <p>
+      {{ with .page.Date }}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006.01" }}</time> <b>·</b> {{ end }}
+      {{ len .images }} 张照片
+    </p>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path d="M5 19 19 5M6 5h13v13"/>
+    </svg>
+  </div>
+</a>

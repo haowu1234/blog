@@ -1,0 +1,32 @@
+{{ define "main" }}
+  {{ $albums := partialCached "albums.html" . }}
+  <div class="wrap chronology">
+    <span id="albums" class="view-anchor"></span>
+    <span id="photos" class="view-anchor"></span>
+    <div class="section-title">
+      <h1>{{ .Title }}</h1>
+      <span class="handwriting" lang="en">Timeline</span>
+    </div>
+    <nav class="date-mode" aria-label="时间轴排序">
+      <a href="#albums">相册日期</a>
+      <a href="#photos">拍摄月份</a>
+    </nav>
+    <div class="by-album">
+      {{ $year := "" }}
+      {{ range $albums }}
+        {{ $date := .page.Date.Format "2006" }}
+        {{ if ne $year $date }}
+          {{ $year = $date }}
+          <h2>{{ $year }}</h2>
+        {{ end }}
+        <div class="entry">
+          <time datetime="{{ .page.Date.Format "2006-01-02" }}">{{ .page.Date.Format "01.02" }}</time>
+          {{ partial "city-card.html" . }}
+        </div>
+      {{ end }}
+    </div>
+    <div class="by-photo">
+      {{ partial "photo-months.html" $albums }}
+    </div>
+  </div>
+{{ end }}

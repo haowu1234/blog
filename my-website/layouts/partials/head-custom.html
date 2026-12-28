@@ -1,0 +1,9 @@
+<script>
+  try {
+    const theme = localStorage.getItem('album-theme');
+    if (theme === 'dark' || theme === 'light') document.documentElement.className = theme;
+  } catch {}
+</script>
+{{ $style := resources.Get "css/journal.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $style.RelPermalink }}">
+<link rel="icon" href="{{ "images/camera.svg" | relURL }}" type="image/svg+xml">
