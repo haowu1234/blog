@@ -1,0 +1,625 @@
+/* Local lettering. journal-sc is a Noto Serif SC subset for the fixed headings. */
+@font-face {
+  font-family: Journal;
+  src: url(/fonts/journal-sc.woff2) format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: Caveat;
+  src: url(/fonts/caveat.woff2) format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --paper: #fcfaf4;
+  --ink: #253f35;
+  --subtle: #58675e;
+  --pencil: #647f70;
+  --accent: #bc5946;
+  --line: #334e3d2c;
+  --serif: Journal, "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  --hand: Caveat, "Bradley Hand", cursive;
+}
+:root.dark {
+  color-scheme: dark;
+  --paper: #191918;
+  --ink: #f7ebd8;
+  --subtle: #cabbab;
+  --pencil: #deb88b;
+  --accent: #ff9774;
+  --line: #dfc5a737;
+}
+body {
+  background: var(--paper) url(/images/paper.png);
+  color: var(--ink);
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+.dark body {
+  background-repeat: repeat, no-repeat, no-repeat;
+  background-image: url(/images/paper.png),
+    radial-gradient(ellipse 52% 420px at 76% 0, #ee994629, transparent),
+    radial-gradient(ellipse 48% 460px at 0 450px, #b85b3012, transparent);
+}
+.dark .theme-switch { color: #ffc97d; filter: drop-shadow(0 0 6px #ffae5366); }
+.dark .print {
+  color: #493725;
+  background-color: #e7d8c0;
+  box-shadow: 1px 3px 4px #0f0c0990, 3px 15px 32px -5px #0e090780, inset 0 0 0 1px #ffefce60;
+}
+.dark .print::before { background-color: #bd945bc7; }
+.dark .print img { filter: brightness(.94); }
+.wrap {
+  width: min(86%, 1176px);
+  margin-inline: auto;
+}
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.handwriting { font: 400 26px/1 var(--hand); color: var(--pencil); }
+:is(.masthead, .hero, .wrap) svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+b { margin-inline: .5em; font-weight: 400; }
+
+body > .masthead {
+  padding: 0;
+  margin: 0;
+  min-height: 0;
+  border-bottom: 1px solid var(--line);
+}
+.masthead-inner, .brand, .masthead nav, .masthead button, .back {
+  display: flex;
+  align-items: center;
+}
+.masthead-inner { justify-content: space-between; height: 82px; }
+.brand { gap: 12px; font: 600 22px/1 var(--serif); letter-spacing: .07em; }
+.masthead nav { gap: clamp(24px, 3.1vw, 46px); font-size: 15px; letter-spacing: .04em; }
+.masthead nav a, .masthead button {
+  position: relative;
+  padding-block: 11px;
+  transition: color .2s ease;
+}
+.masthead button { gap: 9px; }
+.masthead nav a:hover, .masthead button:hover, .back:hover, .colophon a:hover { color: var(--accent); }
+.masthead [aria-current] { font-weight: 600; }
+.masthead [aria-current]::after {
+  content: "";
+  position: absolute;
+  height: 3px;
+  border-radius: 100% 20% 80% 10%;
+  background: var(--pencil);
+  inset: auto -2px 3px;
+  transform: rotate(-3deg);
+}
+.theme-switch { padding-inline: 8px; margin-right: -8px; }
+.theme-switch::before {
+  content: "";
+  position: absolute;
+  height: 18px;
+  left: -1.15vw;
+  border-left: 1px solid var(--line);
+}
+.dark .moon, .light .sun { display: none; }
+
+/* Two prints on the shore */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 55%;
+  mask-image: linear-gradient(black 92%, transparent);
+  background: url(/images/coast.webp) center bottom / 100% 100% no-repeat;
+}
+.dark .hero {
+  background: radial-gradient(ellipse 45% 50% at 73% 50%, #ffb6681f, transparent);
+}
+.dark .hero::before { opacity: .58; filter: sepia(.7) saturate(1.4); }
+.hero-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48% 52%;
+  align-items: center;
+  height: clamp(390px, 35vw, 478px);
+}
+.introduction { margin: -4% 0 0 7%; position: relative; z-index: 1; }
+.introduction .handwriting {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  transform: rotate(-5deg);
+  font-size: clamp(35px, 3.2vw, 46px);
+  margin: 0 0 20px 3px;
+}
+.introduction .handwriting svg {
+  color: var(--accent);
+  transform: rotate(13deg);
+  stroke-width: 2.3;
+}
+.introduction h1 {
+  font: 600 clamp(48px, 5.2vw, 76px)/1.24 var(--serif);
+  letter-spacing: .055em;
+  white-space: nowrap;
+}
+.introduction h1 i {
+  display: inline-block;
+  margin-inline: -.15em;
+  font: italic 400 .86em/1 "Baskerville", "Times New Roman", serif;
+  color: var(--pencil);
+}
+.introduction p {
+  margin-top: 21px;
+  font-size: clamp(15px, 1.23vw, 18px);
+  color: var(--subtle);
+  letter-spacing: .12em;
+}
+.together, .elapsed { display: flex; align-items: center; }
+.together {
+  margin-top: 32px;
+  font-size: 15px;
+  letter-spacing: .08em;
+  gap: 10px;
+}
+.together svg { stroke: none; fill: var(--accent); transform: rotate(-9deg); }
+.together strong { font: 400 31px/1.1 Georgia, serif; margin-right: 9px; letter-spacing: normal; }
+.clock {
+  margin-left: 20px;
+  border-left: 1px solid var(--line);
+  padding-left: 20px;
+  font: 400 16px/1.1 ui-monospace, Menlo, monospace;
+  letter-spacing: .025em;
+  color: var(--subtle);
+}
+.scrapbook {
+  width: 100%;
+  aspect-ratio: 1.51;
+  position: relative;
+  margin-top: -3%;
+}
+.prints { position: absolute; inset: 0; touch-action: pan-y pinch-zoom; }
+.print-nav {
+  position: absolute;
+  top: 98%;
+  left: 47%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.print-nav button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  transition: color .18s, transform .2s;
+}
+.print-nav span { font: 400 14px/1 Georgia, serif; letter-spacing: .12em; }
+.print-nav button:hover { color: var(--accent); }
+.print-nav button:active { transform: scale(.9); }
+.print {
+  --angle: -9deg;
+  position: absolute;
+  width: 48%;
+  top: 7%;
+  left: 3%;
+  padding: 1.8% 1.8% 0;
+  color: #3b473f;
+  background: #fffefa url(/images/paper.png);
+  box-shadow: 1px 3px 4px #2726191a, 2px 12px 26px -5px #29261533, inset 0 0 0 1px #fff9;
+  transform: rotate(var(--angle));
+  transition: transform .35s ease;
+}
+.print img { width: 100%; aspect-ratio: 1.1; object-fit: cover; object-position: 50% 56%; }
+.print span {
+  display: block;
+  font: 400 clamp(22px, 2vw, 29px)/1.06 var(--hand);
+  padding: 3% 0 4%;
+  text-align: center;
+}
+.print:nth-child(2) { --angle: 8deg; top: 18%; left: 44%; }
+.print:nth-child(2) img { object-position: 55% 50%; }
+.print::before {
+  content: "";
+  width: 42%;
+  height: 11%;
+  position: absolute;
+  top: -4.5%;
+  left: 29%;
+  background: #d6bd8cad url(/images/paper.png);
+  clip-path: polygon(0 0,100% 0,98% 17%,100% 25%,98% 36%,100% 48%,99% 67%,100% 76%,98% 90%,100% 98%,0 100%,2% 86%,0 71%,1% 58%,0 44%,2% 27%);
+  transform: rotate(-4deg);
+}
+.print:nth-child(2)::before { transform: rotate(5deg); }
+@media (hover: hover) {
+  .print:hover { transform: translateY(-5px) rotate(calc(var(--angle) * .8)); }
+}
+.postmark, .flight, .birds { position: absolute; pointer-events: none; color: var(--pencil); }
+.postmark { width: 27%; right: -9%; top: 1%; transform: rotate(14deg); opacity: .8; }
+.dark .postmark { filter: sepia(1) brightness(1.85); }
+.flight { width: 14.5%; top: 8%; left: 31%; }
+.birds { width: 8%; left: 37%; bottom: 14%; opacity: .83; }
+
+/* City index */
+.library { padding: clamp(35px, 3vw, 48px) 0 0; }
+.section-title { display: flex; align-items: center; gap: 15px; margin-bottom: 26px; }
+.section-title h2, .section-title h1 {
+  font: 600 28px/1.4 var(--serif);
+  letter-spacing: .08em;
+}
+.section-title .handwriting { transform: rotate(-5deg); }
+.rule { flex: 1; height: 1px; background: var(--line); margin-inline: 9px; }
+.total, .city-info p { color: var(--subtle); letter-spacing: .04em; font-size: 14px; }
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px clamp(16px, 1.9vw, 28px);
+}
+.cover {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 5px;
+  aspect-ratio: 760/560;
+  background: var(--line);
+}
+.cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .55s; }
+.city-info { position: relative; padding-top: 15px; }
+.city-info h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font: 600 23px/1.35 var(--serif);
+  letter-spacing: .07em;
+}
+.city-info small {
+  color: var(--pencil);
+  font: 400 12px/1.5 Georgia, serif;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+}
+.city-info p { margin-top: 6px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.city-info svg {
+  position: absolute;
+  right: 2px;
+  top: 22px;
+  color: var(--pencil);
+  transition: transform .3s;
+}
+.city-card:hover .cover img { transform: scale(1.045); }
+.city-card:hover svg { transform: translate(2px, -2px); }
+body > .colophon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 66px;
+  padding-block: 24px 32px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--subtle);
+}
+.colophon i { font-family: Georgia, serif; margin-inline: .2em; }
+
+/* Album and large-photo viewer */
+.album { padding-top: 21px; }
+.album-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  color: var(--subtle);
+}
+.back { width: fit-content; gap: 7px; font-size: 14px; padding-block: 8px; }
+.chronology h1 { font-size: 40px; }
+.chronology .handwriting { font-size: 32px; }
+.album .prose { margin-bottom: 30px; }
+.album-intro { margin-bottom: clamp(18px, 2.4vw, 34px); }
+.banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 6px;
+  width: 100%;
+  min-height: 270px;
+  aspect-ratio: 3.14;
+  background: #23322f;
+  display: flex;
+  align-items: center;
+  color: #fffaf0;
+  padding: 5.5%;
+}
+.banner img, .banner::after {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  height: 100%;
+}
+.banner img {
+  width: 81%;
+  object-fit: cover;
+  mask-image: linear-gradient(90deg, transparent, black 44%);
+}
+.banner::after {
+  content: "";
+  width: 100%;
+  background: linear-gradient(90deg, #121b1c50, #141f2433 35%, transparent 62%);
+}
+.dark .banner { background-color: #352b23; }
+.inscription h1 {
+  display: flex;
+  align-items: baseline;
+  gap: .36em;
+  font: 600 clamp(42px, 4.7vw, 66px)/1.2 var(--serif);
+  letter-spacing: .08em;
+}
+.inscription .handwriting {
+  color: inherit;
+  opacity: .86;
+  font-size: .64em;
+  letter-spacing: normal;
+  transform: rotate(-6deg);
+}
+.inscription p {
+  margin-top: 18px;
+  font: 400 clamp(15px, 1.28vw, 19px)/1.85 "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  letter-spacing: .07em;
+  text-wrap: balance;
+}
+.banner .inscription { width: 47%; text-shadow: 0 1px 8px #1f19183b; }
+#gallery, .spread, .photo-row { display: grid; gap: clamp(10px, 1.2vw, 18px); }
+.spread {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  aspect-ratio: 1.64;
+}
+.spread.count-5 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.spread.landscape.count-3 { grid-template-columns: 2fr 1fr; aspect-ratio: 2.19; }
+.spread .gallery-item:first-child { grid-row: 1 / 3; }
+.spread.count-5 .gallery-item:first-child { grid-column: span 2; }
+@media (min-width: 701px) {
+  .spread:nth-child(even of .spread) { direction: rtl; }
+}
+.photo-row { display: flex; }
+.gallery-item {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 4px;
+  background: var(--line);
+  overflow: hidden;
+}
+.photo-row .gallery-item { flex: var(--ratio) 1 0; aspect-ratio: var(--ratio); }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .42s ease; }
+@media (hover: hover) {
+  .gallery-item:hover img { transform: scale(1.035); }
+}
+.pswp { --pswp-bg: #121311; }
+.dark .pswp { --pswp-bg: #110f0d; }
+.pswp__button--download-button { display: none; }
+.other-cities {
+  margin-top: 48px;
+  display: flex;
+  gap: clamp(14px, 4vw, 52px);
+  justify-content: center;
+  flex-wrap: wrap;
+  color: var(--subtle);
+}
+.other-cities a { padding: 8px 4px; }
+.other-cities [aria-current], .other-cities a:hover {
+  border-bottom: 2px solid currentColor;
+  color: var(--ink);
+}
+
+/* Timeline */
+.chronology { position: relative; max-width: 880px; padding-top: 48px; }
+.chronology h2 { font: 400 36px/1.2 var(--hand); margin: 32px 0 14px; }
+.entry {
+  display: flex;
+  position: relative;
+  margin-left: 12px;
+  padding: 15px 0 15px 38px;
+  border-left: 1px solid var(--line);
+  align-items: center;
+  gap: 38px;
+}
+.entry::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  border-radius: 50%;
+  width: 9px;
+  height: 9px;
+  background: var(--pencil);
+  box-shadow: 0 0 0 5px var(--paper);
+}
+.entry > time { font: 400 21px/1 Georgia, serif; color: var(--pencil); }
+.entry .city-card { display: flex; align-items: center; gap: 30px; flex: 1; }
+.entry .cover { width: 32%; aspect-ratio: 1.65; }
+.entry .city-info { flex: 1; padding: 0; }
+.entry .city-info p time, .entry .city-info b { display: none; }
+
+@media (max-width: 980px) {
+  .wrap { width: 90%; }
+  .masthead-inner { height: 74px; }
+  .introduction { margin-left: 2%; }
+  .postmark { right: -7%; }
+  .together { margin-top: 24px; gap: 7px; }
+  .clock { margin-left: 14px; padding-left: 14px; font-size: 14px; }
+  .city-info h3 { font-size: 21px; gap: 8px; }
+  .city-info small { font-size: 11px; }
+  .city-info svg { width: 17px; top: 18px; }
+}
+@media (max-width: 820px) {
+  .hero-inner { height: 354px; }
+  .flight { top: 6%; }
+  .hero::before { height: 43%; }
+  .introduction h1 { font-size: 44px; }
+  .introduction p { margin-top: 15px; letter-spacing: .04em; font-size: 14px; }
+  .introduction .handwriting { font-size: 32px; margin-bottom: 15px; }
+  .together { font-size: 14px; }
+  .together strong { font-size: 27px; }
+  .album-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; }
+  .section-title h2 { font-size: 25px; }
+  .total { font-size: 13px; }
+  .entry { gap: 22px; }
+}
+@media (max-width: 700px) {
+  .masthead-inner { height: 65px; }
+  .brand { gap: 7px; font-size: 18px; letter-spacing: .04em; }
+  .brand img { width: 33px; }
+  .masthead nav { gap: 20px; font-size: 14px; }
+  .theme-switch::before, .random span { display: none; }
+  .theme-switch, .random { padding: 10px 6px; margin-inline: -6px; }
+  .hero-inner {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    gap: 23px;
+    padding: 26px 0 46px;
+  }
+  .hero::before { height: 34%; background-size: 120% 100%; }
+  .introduction { margin: 0; text-align: center; }
+  .introduction .handwriting { margin: 0 auto 10px; font-size: 30px; gap: 4px; }
+  .introduction .handwriting svg { width: 26px; }
+  .introduction h1 { font-size: clamp(40px, 11vw, 55px); }
+  .introduction p { margin-top: 12px; font-size: 14px; letter-spacing: .07em; }
+  .together { margin-top: 16px; justify-content: center; }
+  .together svg { width: 17px; }
+  .clock { letter-spacing: 0; font-size: 13px; padding-left: 12px; margin-left: 12px; }
+  .scrapbook { width: min(94%, 415px); margin: 0 0 0 3%; }
+  .print { top: 7%; width: 49%; padding: 2% 2% 0; }
+  .print span { font-size: clamp(17px, 4.9vw, 22px); }
+  .postmark { width: 26%; right: -6%; }
+  .flight { width: min(15%, 60px); left: 3%; top: 21px; transform: rotate(-10deg); }
+  .birds { width: 12%; left: 80%; bottom: auto; top: 37px; }
+  .library, .chronology { padding-top: 26px; }
+  .section-title { margin-bottom: 18px; gap: 9px; }
+  .section-title h2 { font-size: 22px; }
+  .handwriting { font-size: 21px; }
+  .rule { margin-inline: 3px; }
+  .total, .city-info p { font-size: 12px; letter-spacing: 0; }
+  b { margin-inline: .22em; }
+  .album-grid { gap: 24px 14px; }
+  .city-info { padding-top: 11px; }
+  .city-info h3 { font-size: 19px; }
+  .city-info small { font-size: 10px; letter-spacing: .075em; }
+  .city-info svg { width: 15px; top: 12px; }
+  .city-info p { margin-top: 3px; }
+  body > .colophon { margin-top: 40px; padding-block: 20px; }
+  .album { padding-top: 14px; }
+  .print-nav { top: 99%; left: 48.5%; }
+  .back { font-size: 13px; }
+  .album-nav { margin-bottom: 10px; }
+  .chronology h1 { font-size: 28px; }
+  .chronology .handwriting { font-size: 23px; }
+  .banner {
+    aspect-ratio: 1.23;
+    min-height: 254px;
+    align-items: end;
+    padding: 6%;
+  }
+  .banner img { width: 100%; mask-image: none; }
+  .banner::after { background: linear-gradient(0deg, #0c151ac7, #101c243d 35%, transparent 58%); }
+  .banner .inscription { width: 100%; }
+  .inscription h1 { font-size: clamp(31px, 8.8vw, 42px); }
+  .inscription .handwriting { font-size: .77em; }
+  .inscription p { margin-top: 7px; font-size: 14px; letter-spacing: .035em; line-height: 1.6; }
+  #gallery, .spread, .photo-row { gap: 9px; }
+  #gallery .spread, .photo-row {
+    display: grid;
+    aspect-ratio: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+  .gallery-item { aspect-ratio: var(--ratio); }
+  .spread .gallery-item:first-child, .photo-row.landscape.count-3 .gallery-item:first-child, .photo-row.count-1 .gallery-item {
+    grid-row: auto;
+    grid-column: 1 / -1;
+  }
+  .spread.portrait .gallery-item:first-child { aspect-ratio: .86; }
+  .photo-row.count-2, .photo-row.portrait.count-3 { display: flex; }
+  .photo-row.count-4 .gallery-item, .spread .gallery-item:not(:first-child) { aspect-ratio: auto; }
+  .photo-row.count-4 img, .spread .gallery-item:not(:first-child) img { aspect-ratio: var(--ratio); min-height: 100%; }
+  .other-cities { margin-top: 25px; font-size: 14px; }
+  .chronology h2 { font-size: 30px; margin: 22px 0 8px; }
+  .entry { margin-left: 5px; gap: 12px; padding: 10px 0 10px 15px; }
+  .entry > time { font-size: 15px; }
+  .entry .city-card { gap: 12px; }
+  .entry .cover { width: 42%; aspect-ratio: 1.25; }
+}
+@media (max-width: 480px) {
+  .entry .city-info svg { display: none; }
+  .entry .city-info h3 { display: block; }
+  .entry .city-info small { display: block; margin-top: 2px; }
+}
+@media (max-width: 380px) {
+  .masthead nav { gap: 13px; font-size: 13px; }
+  .brand { font-size: 16px; gap: 5px; }
+  .brand img { width: 28px; }
+  .inscription p { letter-spacing: 0; font-size: 13px; }
+  .city-info svg { display: none; }
+  .introduction p { font-size: 13px; }
+  .library .handwriting { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .print, .cover img, .gallery-item img, .city-info svg { transition: none; }
+  .print:hover { transform: rotate(var(--angle)); }
+  .city-card:hover .cover img, .gallery-item:hover img { transform: none; }
+}
+
+/* The selected timeline can be bookmarked and works without JavaScript. */
+.view-anchor { position: absolute; top: 0; scroll-margin-top: 85px; }
+.date-mode { display: flex; gap: 25px; border-bottom: 1px solid var(--line); font-size: 15px; }
+.date-mode a { color: var(--subtle); padding: 5px 0 11px; }
+#photos:target ~ .date-mode a:last-child,
+#photos:not(:target) ~ .date-mode a:first-child {
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 0 -2px var(--pencil);
+}
+#photos:target ~ .by-album, #photos:not(:target) ~ .by-photo { display: none; }
+.month h2 { display: flex; align-items: baseline; gap: 18px; font-size: 30px; }
+.month h2 span { font: 600 18px/1.3 var(--serif); letter-spacing: .1em; }
+.month summary { cursor: pointer; margin-top: 32px; padding-block: 16px; border-top: 1px solid var(--line); }
+.photo-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(126px, 30%), 1fr)); gap: 10px; }
+.photo-strip img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; }
+.photo-strip a:hover { opacity: .85; }
+
+/* Motion is a small, one-off gesture. Leave the photographs still at rest. */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  main { view-transition-name: journal-page; }
+  ::view-transition-old(journal-page) { animation: .18s ease-out page-out both; }
+  ::view-transition-new(journal-page) { animation: .32s ease-out page-in both; }
+  .prints[data-direction] .print { animation: .38s cubic-bezier(.2,.8,.25,1) place-print backwards; }
+  .prints[data-direction] .print:nth-child(2) { animation-delay: 55ms; }
+  .prints[data-direction="prev"] { --slide: -14px; }
+  .theme-switch svg { transition: transform .4s ease; }
+  .dark .theme-switch svg { transform: rotate(45deg); }
+  .by-album, .by-photo { animation: .25s ease-out page-in; }
+}
+@keyframes page-out {
+  to { opacity: 0; transform: perspective(1300px) translateX(-5px) rotateY(-.8deg); }
+}
+@keyframes page-in {
+  from { opacity: .25; transform: perspective(1300px) translateX(9px) rotateY(1.2deg); }
+}
+@keyframes place-print {
+  from { opacity: .2; transform: translate(var(--slide, 14px), -6px) rotate(calc(var(--angle) * .75)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
+  .print-nav button { transition: none; }
+  .print-nav button:active, .city-card:hover svg { transform: none; }
+}

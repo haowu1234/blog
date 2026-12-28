@@ -1,0 +1,42 @@
+{{/* Keep inactive pairs inert so only the selected photographs load. */}}
+{{ $pairs := slice }}
+{{ range .Params.prints }}
+  {{ $pair := slice }}
+  {{ range . }}
+    {{ $print := . }}
+    {{ with site.GetPage .album }}
+      {{ $page := . }}
+      {{ if not .Params.private }}
+        {{ with where (.Resources.ByType "image") "Name" $print.image }}
+          {{ $image := index . 0 }}
+          {{ if not $image.Params.hidden }}
+            {{ $pair = $pair | append (dict "page" $page "image" $image "focus" $print.focus) }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ if eq (len $pair) 2 }}{{ $pairs = $pairs | append (dict "photos" $pair) }}{{ end }}
+{{ end }}
+{{ with $pairs }}
+  <div class="scrapbook" role="group" aria-label="回忆拍立得">
+    <div class="prints">
+      {{ range . }}
+        <template>{{ partial "print-pair.html" .photos }}</template>
+      {{ end }}
+      <noscript>{{ partial "print-pair.html" (index . 0).photos }}</noscript>
+    </div>
+    <img class="postmark" width="157" height="104" src="{{ "images/postmark.svg" | relURL }}" alt="">
+    {{ if gt (len .) 1 }}
+      <div class="print-nav" hidden>
+        <button type="button" aria-label="上一组拍立得">
+          <svg width="22" height="18" viewBox="0 0 24 20" aria-hidden="true"><path d="M22 10H2m8-7-8 7 8 7"/></svg>
+        </button>
+        <span aria-live="polite" aria-atomic="true"></span>
+        <button type="button" aria-label="下一组拍立得">
+          <svg width="22" height="18" viewBox="0 0 24 20" aria-hidden="true"><path d="M2 10h20m-8-7 8 7-8 7"/></svg>
+        </button>
+      </div>
+    {{ end }}
+  </div>
+{{ end }}

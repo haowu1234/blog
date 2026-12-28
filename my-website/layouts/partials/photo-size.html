@@ -1,0 +1,7 @@
+{{/* A few film scans have no orientation metadata. Apply their correction
+     to derivatives only, preserving the original file and photo link. */}}
+{{ $spec := .size }}
+{{ with .image.Params.rotate }}
+  {{ $spec = printf "%s r%d" $spec (int .) }}
+{{ end }}
+{{ return (.image.Filter (slice images.AutoOrient (images.Process $spec))) }}

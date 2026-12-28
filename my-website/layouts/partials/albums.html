@@ -1,0 +1,14 @@
+{{/* 首页、时间轴和随机浏览共用同一组可见照片。 */}}
+{{ $albums := slice }}
+{{ range where site.RegularPages "Params.private" "ne" true }}
+  {{ $images := slice }}
+  {{ range partialCached "album-rows.html" . .RelPermalink }}
+    {{ range .photos }}{{ $images = $images | append .image }}{{ end }}
+  {{ end }}
+  {{ $cover := index $images 0 }}
+  {{ with .Params.cover }}
+    {{ with where $images "Name" . }}{{ $cover = index . 0 }}{{ end }}
+  {{ end }}
+  {{ $albums = $albums | append (dict "page" . "images" $images "cover" $cover) }}
+{{ end }}
+{{ return $albums }}

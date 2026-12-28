@@ -1,18 +1,25 @@
-{{ if .Title }}
-  <div class="album-floating-header">
-    <h1 class="album-title">{{ .Title }}</h1>
-    {{ with .Params.Description }}
-      <p class="album-description">{{ . | markdownify }}</p>
-    {{ end }}
-    {{ $images := where (.Resources.ByType "image") "Params.hidden" "ne" true }}
-    {{ $count := len $images }}
-    {{ if gt $count 0 }}
-    <div class="album-meta">
-      <span class="photo-count">{{ $count }} 张照片</span>
-      {{ with $.Date }}
-      <span class="album-date">{{ .Format "2006.01" }}</span>
-      {{ end }}
-    </div>
-    {{ end }}
+{{ $visible := where (.Resources.ByType "image") "Params.hidden" "ne" true }}
+{{ $banner := where $visible "Name" (.Params.banner | default .Params.cover) }}
+<div class="album-nav">
+  <a class="back" href="{{ site.Home.RelPermalink }}#albums">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 12h18M11 4l-8 8 8 8"/></svg>
+    全部相册
+  </a>
+  <span class="total">
+    {{ with .Date }}<time title="相册日期" datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006.01.02" }}</time> <b>·</b> {{ end }}
+    {{ len $visible }} 张照片
+  </span>
+</div>
+<div class="album-intro{{ if $banner }} banner{{ end }}">
+  {{ with $banner }}
+    {{ $img := partial "photo-size.html" (dict "image" (index . 0) "size" "fit 1800x1800 webp q86") }}
+    <img width="{{ $img.Width }}" height="{{ $img.Height }}" fetchpriority="high"
+      src="{{ $img.RelPermalink }}" alt="" style="object-position: center {{ $.Params.focus | default 50 }}%">
+  {{ end }}
+  <div class="inscription">
+    <h1>{{ .Params.city | default .Title }}
+      {{ with .Params.romanization }}<span lang="en" class="handwriting">{{ . }}</span>{{ end }}
+    </h1>
+    {{ with .Params.note }}<p>{{ . }}</p>{{ end }}
   </div>
-{{ end }}
+</div>

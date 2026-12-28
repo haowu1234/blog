@@ -1,0 +1,8 @@
+{{ range . }}
+  {{ $img := partial "photo-size.html" (dict "image" .image "size" "fit 950x950 webp q86") }}
+  <a class="print" href="{{ printf "%s#%s" .page.RelPermalink (.image.Name | urlize) }}"
+    aria-label="查看{{ .page.Params.city | default .page.Title }}的这张照片">
+    <img alt="" width="{{ $img.Width }}" height="{{ $img.Height }}" fetchpriority="high" {{ with .focus }}style="object-position: center {{ . }}%"{{ end }} src="{{ $img.RelPermalink }}">
+    <span lang="en">{{ .page.Params.romanization | default .page.Title }}</span>
+  </a>
+{{ end }}

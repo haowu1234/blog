@@ -1,0 +1,35 @@
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="brand" href="{{ site.Home.RelPermalink }}">
+      <img src="{{ "images/camera.svg" | relURL }}" width="43" height="38" alt="">
+      {{ site.Title }}
+    </a>
+    <nav aria-label="主导航">
+      <a href="{{ site.Home.RelPermalink }}" {{ if .IsHome }}aria-current="page"{{ end }}>首页</a>
+      {{ $current := . }}
+      {{ with site.GetPage "/timeline" }}
+        <a href="{{ .RelPermalink }}" {{ if eq . $current }}aria-current="page"{{ end }}>{{ .Title }}</a>
+      {{ end }}
+      {{ $targets := slice }}
+      {{ range partialCached "albums.html" . }}
+        {{ if .images }}
+          {{ $targets = $targets | append (dict "url" .page.RelPermalink "count" (len .images)) }}
+        {{ end }}
+      {{ end }}
+      {{ with $targets }}
+        <button type="button" class="random" data-shuffle="{{ . | jsonify }}" aria-label="随机看一张照片" hidden>
+          <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 6h2.5c4.8 0 7.5 12 12.5 12h3m-3.5-3.5L21 18l-3.5 3.5M3 18h2.5c1.7 0 3-1.6 4.1-3.2m4.7-5.7C15.5 7.3 16.6 6 18 6h3m-3.5-3.5L21 6l-3.5 3.5"/>
+          </svg>
+          <span>随机一张</span>
+        </button>
+      {{ end }}
+      <button type="button" class="theme-switch" aria-label="深色模式" aria-pressed="false" hidden>
+        <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+          <path class="moon" d="M21 13A9.1 9.1 0 1 1 11 3a7 7 0 0 0 10 10Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        </svg>
+      </button>
+    </nav>
+  </div>
+</header>

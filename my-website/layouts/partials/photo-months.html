@@ -1,0 +1,42 @@
+{{/* Only the month is shown. Never infer a missing capture date from the album. */}}
+{{ $dated := slice }}
+{{ $undated := slice }}
+{{ range . }}
+  {{ $album := .page }}
+  {{ range $i, $image := .images }}
+    {{ $src := partial "photo-size.html" (dict "image" . "size" "fit 720x720 webp q82") }}
+    {{ $photo := dict
+      "href" (printf "%s#%s" $album.RelPermalink (.Name | urlize))
+      "src" $src.RelPermalink
+      "label" (printf "%s，第 %d 张照片" $album.Title (add $i 1))
+      "city" ($album.Params.city | default $album.Title)
+    }}
+    {{ if and .Exif .Exif.Tags.DateTimeOriginal (not .Exif.Date.IsZero) }}
+      {{ $dated = $dated | append (merge $photo (dict "date" .Exif.Date)) }}
+    {{ else }}
+      {{ $undated = $undated | append $photo }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ $months := newScratch }}
+{{ $keys := slice }}
+{{ range sort $dated "date" "desc" }}
+  {{ $key := .date.Format "2006.01" }}
+  {{ $keys = $keys | append $key }}
+  {{ $months.Add $key (slice .) }}
+{{ end }}
+{{ range $key := uniq $keys }}
+  {{ $photos := $months.Get $key }}
+  {{ $cities := slice }}
+  {{ range $photos }}{{ $cities = $cities | append .city }}{{ end }}
+  <section class="month">
+    <h2>{{ $key }} <span>{{ delimit (uniq $cities) " · " }}</span></h2>
+    {{ partial "photo-strip.html" $photos }}
+  </section>
+{{ end }}
+{{ with $undated }}
+  <details class="month">
+    <summary>未记录拍摄时间 · {{ len . }} 张照片</summary>
+    {{ partial "photo-strip.html" . }}
+  </details>
+{{ end }}
